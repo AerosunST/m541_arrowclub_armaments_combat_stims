@@ -31,7 +31,7 @@ CreateConVar("aacs_medshot_replace_suitbattery", 0, FCVAR_ARCHIVE + FCVAR_REPLIC
 
 -- CreateConVar("arc_medshot_simple_replace_suitbattery", "0", FCVAR_ARCHIVE + FCVAR_REPLICATED, "Replace HL2 Suit Batteries with the Armor Regeneration Combat Stim. NOTE: Having this and its Random counterpart set to 1 will cause two stims to appear, do with that information as you will.")
 
-ArcticMedShots_BITS = 8            -- should be enough to allow all ArcticMedShots to be given a unique ID
+ArcticMedShots_BITS = 16            -- should be enough to allow all ArcticMedShots to be given a unique ID
 
 ArcticMedShots_PendingEffects = {} -- {["player"] = ply, ["effect"] = "effect", ["duration"] = int duration, ["starttime"] = int starttime}
 
@@ -82,6 +82,7 @@ ArcticMedShots_Effects = { -- ["name"] = {Network = bool, Think = function(ply, 
     },
     ["fx_moongravity"] = { -- putting this on ice until I can figure out how the hell to do Gravity shit.
         OnWearOff = function(ply, timeleft)
+        if CLIENT then return end -- thank you rubat
             ply:SetGravity(ply.BaselineGravity)
         end,
         StatusIcon = Material("arc_vm_medshots/moon_gravity.png", "mips")
