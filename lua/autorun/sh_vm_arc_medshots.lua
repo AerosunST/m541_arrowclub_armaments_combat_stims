@@ -83,6 +83,9 @@ ArcticMedShots_Effects = { -- ["name"] = {Network = bool, Think = function(ply, 
     ["fx_moongravity"] = { -- putting this on ice until I can figure out how the hell to do Gravity shit.
         OnWearOff = function(ply, timeleft)
         if CLIENT then return end -- thank you rubat
+            if ply:IsNPC() then 
+                ply:SetGravity(1) --bodge fix to get it working, I'll work on it later
+            end
             ply:SetGravity(ply.BaselineGravity)
         end,
         StatusIcon = Material("arc_vm_medshots/moon_gravity.png", "mips")
