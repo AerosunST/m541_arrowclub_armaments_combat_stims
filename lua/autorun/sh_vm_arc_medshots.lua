@@ -164,6 +164,7 @@ ArcticMedShots = {
         PrintName = "Instant Health",
         Description = { "Heals 50 HP instantly.", "Overheals up to +25 HP.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_GOOD, COLOR_GOOD, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             if SERVER then
                 if ply:Health() < ply:GetMaxHealth() + 25 then
@@ -180,6 +181,7 @@ ArcticMedShots = {
         PrintName = "Bonus Health",
         Description = { "Heals 10 HP instantly.", "Overheals up to +200 HP.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_GOOD, COLOR_GOOD, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             if SERVER then
                 if ply:Health() < ply:GetMaxHealth() + 200 then
@@ -206,6 +208,7 @@ ArcticMedShots = {
         PrintName = "Health Regeneration",
         Description = { "Regenerate 25 HP every 5 seconds for 60 seconds.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_GOOD, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             ArcticMedShots_ApplyEffect(ply, "fx_health_regen", 60)
         end, -- shared
@@ -216,6 +219,7 @@ ArcticMedShots = {
         PrintName = "Estrogen",
         Description = { "It's Estrogen. It does what Estrogen does.", "You are loved and valid.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_GOOD, COLOR_GOOD, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             if SERVER then
                 if ply:Health() < ply:GetMaxHealth() then
@@ -223,10 +227,12 @@ ArcticMedShots = {
                     newhp = math.Clamp(newhp, 0, ply:GetMaxHealth())
                     ply:SetHealth(newhp)
                 end
-                if ply:Armor() < ply:GetMaxArmor() then
-                    local newhp = ply:Armor() + 99999999999999
-                    newhp = math.Clamp(newhp, 0, ply:GetMaxArmor())
-                    ply:SetArmor(newhp)
+                if ply:IsPlayer() then
+                    if ply:Armor() < ply:GetMaxArmor() then
+                        local newhp = ply:Armor() + 99999999999999
+                        newhp = math.Clamp(newhp, 0, ply:GetMaxArmor())
+                        ply:SetArmor(newhp)
+                    end
                 end
             end
         end, -- shared
@@ -238,6 +244,7 @@ ArcticMedShots = {
         Description = { "Immunity to all major Elemental Damage types for 120 seconds.", "Includes Fire, Poison, Drowning, and many more.", "NOTE: Some damage types still damage armor, health unaffected.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_GOOD, COLOR_GOOD, COLOR_NEUTRAL, COLOR_NEUTRAL },
         ShotMaterial = "models/weapons/v_models/arc_vm_healthshot/shot_pyro",
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             ArcticMedShots_ApplyEffect(ply, "fx_resist_elements", 120)
         end, -- shared
@@ -248,6 +255,7 @@ ArcticMedShots = {
         PrintName = "Invulnerability",
         Description = { "Immunity to ALL Damage for 30 Seconds.", "-75% Movement Speed for 60 seconds.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_GOOD, COLOR_BAD, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             ArcticMedShots_ApplyEffect(ply, "fx_invulnerability", 30)
             ArcticMedShots_ApplyEffect(ply, "fx_super_speed_down", 60)
@@ -259,6 +267,7 @@ ArcticMedShots = {
         PrintName = "Speed Up",
         Description = { "+25% movement speed for 120 seconds.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_UTILITY, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             ArcticMedShots_ApplyEffect(ply, "fx_speed_boost", 120)
         end, -- shared
@@ -269,6 +278,7 @@ ArcticMedShots = {
         PrintName = "Super Speed",
         Description = { "+200% movement speed for 5 seconds.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_UTILITY, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             ArcticMedShots_ApplyEffect(ply, "fx_superspeed", 5)
         end, -- shared
@@ -292,6 +302,7 @@ ArcticMedShots = {
         Description = { "Ascend into the air for 3 seconds.", "You are not immune to fall damage when this effect wears off.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_UTILITY, COLOR_BAD, COLOR_NEUTRAL, },
         ShotMaterial = "models/weapons/v_models/arc_vm_healthshot/shot_oil",
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             ArcticMedShots_ApplyEffect(ply, "fx_flight", 3)
         end,
@@ -303,6 +314,7 @@ ArcticMedShots = {
         Description = { "All weapons deal +1000% more damage for 60 seconds.", "-25% movement speed for 60 seconds after effect wears off.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_GOOD, COLOR_BAD, COLOR_NEUTRAL },
         ShotMaterial = "models/weapons/v_models/arc_vm_healthshot/shot_weed",
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             ArcticMedShots_ApplyEffect(ply, "fx_damage_boost", 60)
             ArcticMedShots_ApplyEffect(ply, "fx_speed_down", 60, 60)
@@ -314,6 +326,7 @@ ArcticMedShots = {
         PrintName = "Remove Status Effects",
         Description = { "Instantly removes all active effects.", "Includes positive effects.", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_UTILITY, COLOR_BAD, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             for i, k in pairs(ply.ArcticMedShots_ActiveEffects) do
                 local shottable = ArcticMedShots_Effects[i] or {}
@@ -345,6 +358,7 @@ ArcticMedShots = {
         PrintName = "Moon Gravity",
         Description = { "Reduces Player Gravity by 90% for 120 Seconds", "Allergen Information: Contains WMV." },
         DescriptionColors = { COLOR_GOOD, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
             ply:SetGravity(0.1667)
             --[[
@@ -474,6 +488,28 @@ function ArcticMedShots_GetEffect(ply, effect)
     end
 end
 
+function ArcticMedShots_GetSpeedMultiplier(ent)
+    local speedMultiplier = 1
+
+    if ArcticMedShots_GetEffect(ent, "fx_speed_boost") then
+        speedMultiplier = speedMultiplier * 1.25
+    end
+
+    if ArcticMedShots_GetEffect(ent, "fx_superspeed") then
+        speedMultiplier = speedMultiplier * 3
+    end
+
+    if ArcticMedShots_GetEffect(ent, "fx_speed_down") then
+        speedMultiplier = speedMultiplier * 0.75
+    end
+
+    if ArcticMedShots_GetEffect(ent, "fx_super_speed_down") then -- edit fx_super_speed_down here
+        speedMultiplier = speedMultiplier * 0.25
+    end
+
+    return speedMultiplier
+end
+
 hook.Add("Think", "ArcticMedShots_Effects", function()
     local plys
 
@@ -481,6 +517,10 @@ hook.Add("Think", "ArcticMedShots_Effects", function()
 
     if CLIENT then
         table.insert(plys, LocalPlayer())
+    end
+
+    if SERVER then
+        table.Add(plys, ents.FindByClass("npc_*"))
     end
 
     for _, ply in ipairs(plys) do
@@ -497,6 +537,18 @@ hook.Add("Think", "ArcticMedShots_Effects", function()
 
             if f.Think then
                 f.Think(ply, dietime - CurTime())
+            end
+        end
+
+        -- npcs move by their animations so playback rate = movement speed
+        if SERVER and ply:IsNPC() then
+            local speedMultiplier = ArcticMedShots_GetSpeedMultiplier(ply)
+            if speedMultiplier != 1 then
+                ply:SetPlaybackRate(speedMultiplier)
+                ply.AMS_SpeedModded = true
+            elseif ply.AMS_SpeedModded then
+                ply:SetPlaybackRate(1)
+                ply.AMS_SpeedModded = false
             end
         end
     end
@@ -517,32 +569,16 @@ end)
 hook.Add("Move", "ArcticMedShots_Move", function(ply, mv)
     ply.ArcticMedShots_ActiveEffects = ply.ArcticMedShots_ActiveEffects or {}
 
-    local s = 1
+    local speedMultiplier = ArcticMedShots_GetSpeedMultiplier(ply)
 
-    if ArcticMedShots_GetEffect(ply, "fx_speed_boost") then
-        s = s * 1.25
-    end
-
-    if ArcticMedShots_GetEffect(ply, "fx_superspeed") then
-        s = s * 3
-    end
-
-    if ArcticMedShots_GetEffect(ply, "fx_speed_down") then
-        s = s * 0.75
-    end
-
-    if ArcticMedShots_GetEffect(ply, "fx_super_speed_down") then -- edit fx_super_speed_down here
-        s = s * 0.25
-    end
-
-    mv:SetMaxSpeed(mv:GetMaxSpeed() * s)
-    mv:SetMaxClientSpeed(mv:GetMaxClientSpeed() * s)
+    mv:SetMaxSpeed(mv:GetMaxSpeed() * speedMultiplier)
+    mv:SetMaxClientSpeed(mv:GetMaxClientSpeed() * speedMultiplier)
 end)
 
 hook.Add("EntityTakeDamage", "ArcticMedShots_EntityTakeDamage", function(ply, dmg)
     local attacker = dmg:GetAttacker()
 
-    if attacker:IsPlayer() then
+    if IsValid(attacker) and (attacker:IsPlayer() or attacker:IsNPC()) then
         if ArcticMedShots_GetEffect(attacker, "slam") then
             if dmg:GetDamageType() == DMG_GENERIC or dmg:GetDamageType() == DMG_CLUB or dmg:GetDamageType() == DMG_SLASH then
                 dmg:ScaleDamage(10)
@@ -554,7 +590,7 @@ hook.Add("EntityTakeDamage", "ArcticMedShots_EntityTakeDamage", function(ply, dm
         end
     end
 
-    if ! ply:IsPlayer() then return end
+    if not (ply:IsPlayer() or ply:IsNPC()) then return end
 
     ply.ArcticMedShots_ActiveEffects = ply.ArcticMedShots_ActiveEffects or {}
 
@@ -596,4 +632,17 @@ hook.Add("PlayerDeath", "ArcticMedShots_ClearEffectsOnDeath", function(ply, inf,
         end
     end
     ply.ArcicMedShots_ActiveEffects = {}
+end)
+
+hook.Add("OnNPCKilled", "ArcticMedShots_ClearNPCEffectsOnDeath", function(npc, attacker, inflictor)
+    if not IsValid(npc) then return end
+
+    for effect, dietime in pairs(npc.ArcticMedShots_ActiveEffects or {}) do
+        local f = ArcticMedShots_Effects[effect] or {}
+        if f.OnWearOff then
+            f.OnWearOff(npc, dietime - CurTime())
+        end
+    end
+
+    npc.ArcticMedShots_ActiveEffects = {}
 end)

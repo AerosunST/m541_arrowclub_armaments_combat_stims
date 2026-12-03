@@ -47,18 +47,20 @@ net.Receive("vm_arc_medshot_use", function(len, ply)
 
     local target = net.ReadEntity()
 
-    if ! ply:Alive() then return end
+    if ! (ply:Alive() or target:Alive()) then return end
+
+    if ! shottable then return end
 
     if IsValid(target) then
         if target:IsPlayer() and ! target:Alive() then return end
-        if ! (target:IsPlayer()) or (target:GetPos():Distance(ply:GetPos()) > 100) then --or shottable.AvailableForNPCs
+        if ! (target:IsPlayer() or shottable.AvailableForNPCs) or (target:GetPos():Distance(ply:GetPos()) > 256) then
             return
         end
     else
         target = ply
     end
 
-    if ! shottable then return end
+
 
     ply.ArcticMedShots_Inv = ply.ArcticMedShots_Inv or {}
 
@@ -94,6 +96,7 @@ net.Receive("vm_arc_medshot_use", function(len, ply)
 
     if ply != target then
         -- we need to sync the use effect
+        if target:IsNPC() then return end
         net.Start("vm_arc_medshot_use")
         net.WriteUInt(shottable.ID, ArcticMedShots_BITS)
         net.Send(target)

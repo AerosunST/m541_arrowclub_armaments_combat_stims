@@ -94,8 +94,8 @@ local function UseMedShot_Attack(id)
     })
     
     local tgt = tr.Entity
-    
-    if ! tgt or ! IsValid(tgt) or ! (tgt:IsPlayer() or (tgt:IsNPC())) then return false end --and shottable.AvailableForNPCs
+
+    if ! tgt or ! IsValid(tgt) or ! (tgt:IsPlayer() or (tgt:IsNPC() and shottable.AvailableForNPCs)) then return false end
 
     if tgt:GetPos():Distance(LocalPlayer():GetPos()) > 256 then return false end
     -- play medshot animation
