@@ -51,7 +51,7 @@ net.Receive("vm_arc_medshot_use", function(len, ply)
 
     if IsValid(target) then
         if target:IsPlayer() and ! target:Alive() then return end
-        if ! (target:IsPlayer() or shottable.AvailableForNPCs) or (target:GetPos():Distance(ply:GetPos()) > 100) then
+        if ! (target:IsPlayer()) or (target:GetPos():Distance(ply:GetPos()) > 100) then --or shottable.AvailableForNPCs
             return
         end
     else
