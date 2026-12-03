@@ -1,5 +1,6 @@
 if SERVER then return end
 if not GCAL then return end
+-- include("gcal/anims/medshot_anim.lua")
 local ArcticMedShots_Owned = {} -- a table of all the stuff we probably own
 
 net.Receive("vm_arc_medshot_effect", function(len, ply)
@@ -59,9 +60,7 @@ local function UseMedShot(id)
     if GCAL:Play("arc_vm_medshot_inject", "left_arm") then
         local shotname = ArcticMedShots_IDToShortName[id] or ""
         local shottable = ArcticMedShots[shotname]
-        local e = GCAL.ActiveTracks["left_arm"].model
-        -- old was VManip:GetVMGesture(), GCAL has no function to do it this yet so this is the best way ig as of 07/17/2026, will come back to it after I implement it in release
-        -- ~Midawek
+        local e = GCAL:GetTrack("left_arm").model
         e:SetSkin(shottable.Skin or 0)
         if shottable.ShotMaterial then
             e:SetMaterial(shottable.ShotMaterial)
@@ -74,9 +73,9 @@ local function UseMedShot(id)
             net.WriteUInt(id, ArcticMedShots_BITS)
             net.WriteEntity(NULL)
             net.SendToServer()
-
+            
             shottable.OnInject(LocalPlayer())
-            wmv(LocalPlayer())
+            wmv(LocalPlayer(), id)
         end)
     end
     -- send the request to use the medshot to the server
@@ -93,16 +92,16 @@ local function UseMedShot_Attack(id)
         endpos = LocalPlayer():EyePos() + (LocalPlayer():EyeAngles():Forward() * 64),
         filter = LocalPlayer()
     })
-
+    
     local tgt = tr.Entity
 
     if ! tgt or ! IsValid(tgt) or ! (tgt:IsPlayer() or (tgt:IsNPC() and shottable.AvailableForNPCs)) then return false end
 
-    if tgt:GetPos():Distance(LocalPlayer():GetPos()) > 64 then return false end
+    if tgt:GetPos():Distance(LocalPlayer():GetPos()) > 256 then return false end
 
     -- play medshot animation
     if GCAL:Play("arc_vm_medshot_inject_player", "left_arm") then
-        local e = GCAL.ActiveTracks["left_arm"].model
+        local e = GCAL:GetTrack("left_arm").model
         e:SetSkin(shottable.Skin or 0)
         if shottable.ShotMaterial then
             e:SetMaterial(shottable.ShotMaterial)
@@ -121,13 +120,13 @@ local function UseMedShot_Attack(id)
     end
     -- send the request to use the medshot to the server
 end
-function wmv(ply)
+function wmv(ply, shot)
     if SERVER then return end
     local function jumpscare()
         local whatWeRolled = math.random(1,5)
    
         local wmvGui = vgui.Create( "DImage")
-        surface.PlaySound("weapons/arc_vm_medshot/aacs_wmv_1.wav")
+        surface.PlaySound("weapons/arc_vm_medshot/aacs_wmv_".. whatWeRolled ..".wav")
         timer.Simple(1, function() end)
         wmvGui:SetPos(0, 0)
         wmvGui:SetSize( ScrW(), ScrH());
@@ -141,11 +140,17 @@ function wmv(ply)
         ply.AACS_VMWFirstUse = 1
         jumpscare()
     elseif ply.AACS_VMWFirstUse == 1 then
-        if math.random(1, 100000) == 1 then
-            jumpscare()
+        if shot == "placeholdering estrogen" then
+            if math.random(1, 1000) == 1 then -- M541 change the "1000" chance to what the chance should be for estrogen
+                jumpscare()
+            end
+        else
+            if math.random(1, 100000) == 1 then 
+                jumpscare()
+            end
         end
 
-        print("[AACS] first use already exists and is one")
+        print("[AACS] SHOT ID: " .. shot)
     else
         print("[AACS] failed to have the player variable!!")
     end
