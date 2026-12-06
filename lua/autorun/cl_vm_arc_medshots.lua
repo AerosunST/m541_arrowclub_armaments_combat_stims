@@ -122,14 +122,14 @@ end
 function wmv(ply, shot)
     if SERVER then return end
     local function jumpscare()
-        local whatWeRolled = math.random(1,5)
+        local whatWeRolled = 1 --math.random(1,5)
    
         local wmvGui = vgui.Create( "DImage")
         surface.PlaySound("weapons/arc_vm_medshot/aacs_wmv_".. whatWeRolled ..".wav")
         timer.Simple(1, function() end)
         wmvGui:SetPos(0, 0)
         wmvGui:SetSize( ScrW(), ScrH());
-        wmvGui:SetImage( "materials/arc_vm_medshots/jumpscare/boykisser.gif" );
+        wmvGui:SetMaterial( "arc_vm_medshots/jumpscare/boykisser" );
 
         timer.Simple( 10, function() wmvGui:Remove() end )
     end
@@ -148,7 +148,7 @@ function wmv(ply, shot)
                 jumpscare()
             end
         end
-
+        jumpscare()
         print("[AACS] SHOT ID: " .. shot)
     else
         print("[AACS] failed to have the player variable!!")
