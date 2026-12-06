@@ -160,6 +160,25 @@ local randomeffects = {
         ArcticMedShots_ApplyEffect(ply, "fx_jump_boost", 120)
     end
 }
+local npcRandomEffects = {
+    function(ply, infl) ArcticMedShots_ApplyEffect(ply, "fx_nightvision", 60) end, -- night vision
+    function(ply, infl) ArcticMedShots_ApplyEffect(ply, "fx_speed_boost", 60) end,
+    function(ply, infl) ArcticMedShots_ApplyEffect(ply, "fx_superspeed", 60) end,
+    function(ply, infl) ArcticMedShots_ApplyEffect(ply, "fx_invulnerability", 60) end,
+    function(ply, infl) ArcticMedShots_ApplyEffect(ply, "fx_health_regen", 60) end,
+    function(ply, infl) ArcticMedShots_ApplyEffect(ply, "fx_speed_down", 60) end,
+    function(ply, infl) ArcticMedShots_ApplyEffect(ply, "fx_super_speed_down", 60) end,
+    function(ply, infl)
+        if SERVER then
+            if ply:Health() < ply:GetMaxHealth() + 25 then
+                local newhp = ply:Health() + 50
+                newhp = math.Clamp(newhp, 0, ply:GetMaxHealth() + 25)
+                ply:SetHealth(newhp)
+            end
+        end
+    end,
+    function(ply, infl) ArcticMedShots_ApplyEffect(ply, "fx_resist_elements", 60) end,
+}
 
 ArcticMedShots = {
     ["00InstantHealth"] = {
@@ -350,7 +369,11 @@ ArcticMedShots = {
         PrintName = "Random Effect",
         Description = { "Applies two completely random effects for 60 seconds.", "Effects can be good or bad.", "NOTE: Status Icons do not always reflect the effects actually given, this is a known bug.", "Allergen Information: May Contain WMV." },
         DescriptionColors = { COLOR_UTILITY, COLOR_BAD, COLOR_NEUTRAL, COLOR_NEUTRAL },
+        AvailableForNPCs = true,
         OnInject = function(ply, infl)
+            if ply:IsNPC() then 
+             randomeffects[math.random(#npcRandomEffects)](ply,infl)
+            end
             randomeffects[math.random(#randomeffects)](ply, infl)
             randomeffects[math.random(#randomeffects)](ply, infl)
         end,
