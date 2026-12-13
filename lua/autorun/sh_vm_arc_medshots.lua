@@ -94,13 +94,13 @@ ArcticMedShots_Effects = { -- ["name"] = {Network = bool, Think = function(ply, 
         Network = true,
         StatusIcon = Material("arc_vm_medshots/stealth.png", "mips")
     },
-    ["psychosis"] = {
-        OnWearOff = function(ply, timeleft)
-            if CLIENT then
-                ply.AMS_WhineSound:Stop()
-            end
-        end
-    },
+    -- ["psychosis"] = {
+    --     OnWearOff = function(ply, timeleft)
+    --         if CLIENT then
+    --             ply.AMS_WhineSound:Stop()
+    --         end
+    --     end
+    -- },
     ["fx_damage_boost"] = {
         StatusIcon = Material("arc_vm_medshots/damage_boost.png", "mips")
     },
@@ -389,10 +389,12 @@ ArcticMedShots = {
         AvailableForNPCs = true,
         OnInject = function(ply, infl)
             if ply:IsNPC() then 
-             randomeffects[math.random(#npcRandomEffects)](ply,infl)
+                randomeffects[math.random(#npcRandomEffects)](ply,infl)
+                randomeffects[math.random(#npcRandomEffects)](ply,infl)
+            else
+                randomeffects[math.random(#randomeffects)](ply, infl)
+                randomeffects[math.random(#randomeffects)](ply, infl)
             end
-            randomeffects[math.random(#randomeffects)](ply, infl)
-            randomeffects[math.random(#randomeffects)](ply, infl)
         end,
         Skin = 12
     },
@@ -495,6 +497,15 @@ AACSstimPacks = {
             ["Nightvision"] = 9999,
         }
     }
+
+    -- ["this is just a reference for future stimpacks in case M541 wants to do that"] = {
+    --     internalName = "internal name PNG NAME SHOULD MATCH (example arc_medshot_*)",
+    --     printName = "Pretty name to show in game",
+    --     adminOnly = true, -- bool
+    --     stims = {
+    --      here go stims that we want :3
+    --     }
+    -- }
 }
 -- local aacs_lobotomy_sound = CreateSound(game.GetWorld(), "sound/weapons/arc_vm_medshot/lobotomy-sound-effect.wav")
 -- local aacs_fah_sound = CreateSound(game.GetWorld(), "sound/weapons/arc_vm_medshot/fah.wav")
@@ -518,7 +529,8 @@ ArcticMedShots_IDToShortName = {}
 --         end
 --     end
 -- end
-
+-- 
+-- the cooler indexing arcticmedshots
 for i,k in pairs(ArcticMedShots) do
     ArcticMedShots_IDToShortName[k.ID] = i
     if CLIENT then

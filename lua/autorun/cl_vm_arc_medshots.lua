@@ -449,13 +449,14 @@ hook.Add("PlayerBindPress", "ArcticMedShots_Binds", function(ply, bind, pressed)
     end
 end)
 
-local function jumpscare()
-    render.UpdateScreenEffectTexture()
-    render.SetMaterial(spookypics[math.random(#spookypics)])
-    render.DrawScreenQuad(true)
+-- this is to be deleted as we don't use arctic jumpscares anymore or something ~Midawek
+-- local function jumpscare()
+--     render.UpdateScreenEffectTexture()
+--     render.SetMaterial(spookypics[math.random(#spookypics)])
+--     render.DrawScreenQuad(true)
 
-    surface.PlaySound(superspookysounds[math.random(#superspookysounds)])
-end
+--     surface.PlaySound(superspookysounds[math.random(#superspookysounds)])
+-- end
 
 local mat_psychooverlay = Material("models/props_lab/tank_glass001")
 
@@ -480,17 +481,17 @@ hook.Add("RenderScreenspaceEffects", "ArcticMedShots_RSE", function()
         DrawColorModify(tab)
     end
 
-    if LocalPlayer().ArcticMedShots_ActiveEffects["psychosis"] then
-        render.UpdateScreenEffectTexture()
-        render.SetMaterial(mat_psychooverlay)
-        render.DrawScreenQuad(true)
+    -- if LocalPlayer().ArcticMedShots_ActiveEffects["psychosis"] then
+    --     render.UpdateScreenEffectTexture()
+    --     render.SetMaterial(mat_psychooverlay)
+    --     render.DrawScreenQuad(true)
 
-        local chance = 1 * FrameTime()
+    --     local chance = 1 * FrameTime()
 
-        if math.Rand(0, 100) < chance then
-            jumpscare()
-        end
-    end
+    --     if math.Rand(0, 100) < chance then
+    --         jumpscare()
+    --     end
+    -- end
 end)
 
 net.Receive("vm_arc_medshot_use", function(len, ply)
