@@ -1,12 +1,12 @@
-AddCSLuaFile()
+-- AddCSLuaFile()
 
-ENT.PrintName = "Speed Up"
-ENT.Spawnable = true
-ENT.Category = "Arrowclub Armaments Combat Stims"
-ENT.Type = "anim"
-ENT.Base = "arc_medshot_base"
+-- ENT.PrintName = "Speed Up"
+-- ENT.Spawnable = true
+-- ENT.Category = "Arrowclub Armaments Combat Stims"
+-- ENT.Type = "anim"
+-- ENT.Base = "arc_medshot_base"
 
-ENT.Shots = {
-    ["011SpeedUp"] = 1
-}
-ENT.Skin = 1
+-- ENT.Shots = {
+--     ["SpeedUp"] = 1
+-- }
+-- ENT.Skin = 1

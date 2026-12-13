@@ -181,21 +181,21 @@ hook.Add("OnEntityCreated", "ArcticMedShots_ReplaceHL2", function(ent)
         --print("[AACS] Ent is HealthVial Debug - pass")
         if GetConVar("aacs_medshot_replace_vial"):GetInt() == 1 then
             --print("[AACS] ConVar Vial Replace is simple Debug - pass")
-            replaceStim(ent, false, "01BonusHealth")
+            replaceStim(ent, false, "BonusHealth")
         elseif GetConVar("aacs_medshot_replace_vial"):GetInt() == 2 then
             replaceStim(ent, true)
         end
     end
     if ent:GetClass() == "item_healthkit" then
         if GetConVar("aacs_medshot_replace_medkit"):GetInt() == 1 then
-            replaceStim(ent, false, "00InstantHealth")
+            replaceStim(ent, false, "InstantHealth")
         elseif GetConVar("aacs_medshot_replace_medkit"):GetInt() == 2 then
             replaceStim(ent, true)
         end
     end
     if ent:GetClass() == "item_battery" then
         if GetConVar("aacs_medshot_replace_suitbattery"):GetInt() == 1 then
-            replaceStim(ent, false, "02ArmorRegen")
+            replaceStim(ent, false, "ArmorRegen")
         elseif GetConVar("aacs_medshot_replace_suitbattery"):GetInt() == 2 then
             replaceStim(ent, true)
         end

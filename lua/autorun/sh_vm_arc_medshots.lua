@@ -181,7 +181,8 @@ local npcRandomEffects = {
 }
 
 ArcticMedShots = {
-    ["00InstantHealth"] = {
+    ["InstantHealth"] = {
+        ID = 1,
         QuickName = "InstaHeal",
         PrintName = "Instant Health",
         Description = { "Heals 50 HP instantly.", "Overheals up to +25 HP.", "Allergen Information: Contains WMV." },
@@ -198,7 +199,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 0,
     },
-    ["01BonusHealth"] = {
+    ["BonusHealth"] = {
+        ID = 2,
         QuickName = "Bonus HP",
         PrintName = "Bonus Health",
         Description = { "Heals 10 HP instantly.", "Overheals up to +200 HP.", "Allergen Information: Contains WMV." },
@@ -215,7 +217,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 7,
     },
-    ["02ArmorRegen"] = {
+    ["ArmorRegen"] = {
+        ID = 3,
         QuickName = "Armor Regen",
         PrintName = "Armor Regeneration",
         Description = { "Regenerate 5 Suit Energy per second for 30 seconds.", "Allergen Information: Contains WMV." },
@@ -225,7 +228,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 6,
     },
-    ["01HealthRegen"] = {
+    ["HealthRegen"] = {
+        ID = 4,
         QuickName = "HP Regen",
         PrintName = "Health Regeneration",
         Description = { "Regenerate 25 HP every 5 seconds for 60 seconds.", "Allergen Information: Contains WMV." },
@@ -236,7 +240,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 4,
     },
-    ["03Estrogen"] = {
+    ["Estrogen"] = {
+        ID = 5,
         QuickName = "Estrogen",
         PrintName = "Estrogen",
         Description = { "It's Estrogen. It does what Estrogen does.", "You are loved and valid.", "Allergen Information: Contains WMV." },
@@ -256,11 +261,15 @@ ArcticMedShots = {
                         ply:SetArmor(newhp)
                     end
                 end
+                if CursedInfection.PInfect then
+                    CursedInfection.PInfect.Cure(ply)
+                end
             end
         end, -- shared
         Skin = 5,
     },
-    ["03ResistElements"] = {
+    ["ResistElements"] = {
+        ID = 6,
         QuickName = "Element Shield",
         PrintName = "Resist Elemental Damage",
         Description = { "Immunity to all major Elemental Damage types for 120 seconds.", "Includes Fire, Poison, Drowning, and many more.", "NOTE: Some damage types still damage armor, health unaffected.", "Allergen Information: Contains WMV." },
@@ -272,7 +281,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 17,
     },
-    ["00Invulnerability"] = {
+    ["Invulnerability"] = {
+        ID = 7,
         QuickName = "Invincible",
         PrintName = "Invulnerability",
         Description = { "Immunity to ALL Damage for 30 Seconds.", "-75% Movement Speed for 60 seconds.", "Allergen Information: Contains WMV." },
@@ -284,7 +294,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 2,
     },
-    ["011SpeedUp"] = {
+    ["SpeedUp"] = {
+        ID = 8,
         QuickName = "Speed Up",
         PrintName = "Speed Up",
         Description = { "+25% movement speed for 120 seconds.", "Allergen Information: Contains WMV." },
@@ -295,7 +306,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 1,
     },
-    ["0012SuperSpeed"] = {
+    ["SuperSpeed"] = {
+        ID = 9,
         QuickName = "SuperSpeed",
         PrintName = "Super Speed",
         Description = { "+200% movement speed for 5 seconds.", "Allergen Information: Contains WMV." },
@@ -306,7 +318,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 10,
     },
-    ["06JumpBoost"] = {
+    ["JumpBoost"] = {
+        ID = 10,
         QuickName = "Jump Boost",
         PrintName = "Jump Boost",
         Description = { "+100% jump strength for 120 seconds.", "Allergen Information: Contains WMV." },
@@ -318,7 +331,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 3,
     },
-    ["02Flight"] = {
+    ["Flight"] = {
+        ID = 12,
         QuickName = "Flight",
         PrintName = "Flight",
         Description = { "Ascend into the air for 3 seconds.", "You are not immune to fall damage when this effect wears off.", "Allergen Information: Contains WMV." },
@@ -330,7 +344,8 @@ ArcticMedShots = {
         end,
         Skin = 13,
     },
-    ["04DamageBoost"] = {
+    ["DamageBoost"] = {
+        ID = 13,
         QuickName = "Damage Up",
         PrintName = "Damage Boost",
         Description = { "All weapons deal +1000% more damage for 60 seconds.", "-25% movement speed for 60 seconds after effect wears off.", "Allergen Information: Contains WMV." },
@@ -343,7 +358,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 15,
     },
-    ["02RemoveEffects"] = {
+    ["RemoveEffects"] = {
+        ID = 14,
         QuickName = "Clear Effects",
         PrintName = "Remove Status Effects",
         Description = { "Instantly removes all active effects.", "Includes positive effects.", "Allergen Information: Contains WMV." },
@@ -364,7 +380,8 @@ ArcticMedShots = {
         end,
         Skin = 9,
     },
-    ["10RandomEffect"] = {
+    ["RandomEffect"] = {
+        ID = 15,
         QuickName = "Random Effect",
         PrintName = "Random Effect",
         Description = { "Applies two completely random effects for 60 seconds.", "Effects can be good or bad.", "NOTE: Status Icons do not always reflect the effects actually given, this is a known bug.", "Allergen Information: May Contain WMV." },
@@ -379,7 +396,8 @@ ArcticMedShots = {
         end,
         Skin = 12
     },
-    ["02MoonGravity"] = { -- big thank you to Midawek and EthicalObligation to helping getting this work, love you so much!!11!!1!1 -M541
+    ["MoonGravity"] = { -- big thank you to Midawek and EthicalObligation to helping getting this work, love you so much!!11!!1!1 -M541
+        ID = 16, 
         QuickName = "Moon Gravity",
         PrintName = "Moon Gravity",
         Description = { "Reduces Player Gravity by 90% for 120 Seconds", "Allergen Information: Contains WMV." },
@@ -398,7 +416,8 @@ ArcticMedShots = {
         end, -- shared
         Skin = 11,
     },
-    ["00Nightvision"] = {
+    ["Nightvision"] = {
+        ID = 17,
         QuickName = "Nightvision",
         PrintName = "Nightvision",
         Description = { "Nightvision for 300 seconds.", "May be difficult to see in bright areas.", "Allergen Information: Contains WMV." },
@@ -429,6 +448,54 @@ ArcticMedShots = {
     -- }
 }
 
+AACSstimPacks = {
+    ["sampler"] = {
+        internalName = "samplerpack",
+        printName = "Combat Stim Variety Pack",
+        adminOnly = false,
+        stims = {
+                ["InstantHealth"] = 1,
+                ["BonusHealth"] = 1,
+                ["ArmorRegen"] = 1,
+                ["HealthRegen"] = 1,
+                ["Estrogen"] = 1,
+                ["ResistElements"] = 1,
+                ["Invulnerability"] = 1,
+                ["SpeedUp"] = 1,
+                ["SuperSpeed"] = 1,
+                ["JumpBoost"] = 1,
+                ["MoonGravity"] = 1,
+                ["Flight"] = 1,
+                ["DamageBoost"] = 1,
+                ["RemoveEffects"] = 1,
+                ["RandomEffect"] = 1,
+                ["Nightvision"] = 1, 
+        }
+    },
+    ["samplerDeveloper"] = {
+        internalName = "samplerdeveloperpack",
+        printName = "Combat Stim Variety Pack (x9999)",
+        adminOnly = true,
+        stims = {
+            ["InstantHealth"] = 9999,
+            ["BonusHealth"] = 9999,
+            ["ArmorRegen"] = 9999,
+            ["HealthRegen"] = 9999,
+            ["Estrogen"] = 9999,
+            ["ResistElements"] = 9999,
+            ["Invulnerability"] = 9999,
+            ["SpeedUp"] = 9999,
+            ["SuperSpeed"] = 9999,
+            ["JumpBoost"] = 9999,
+            ["MoonGravity"] = 9999,
+            ["Flight"] = 9999,
+            ["DamageBoost"] = 9999,
+            ["RemoveEffects"] = 9999,
+            ["RandomEffect"] = 9999,
+            ["Nightvision"] = 9999,
+        }
+    }
+}
 -- local aacs_lobotomy_sound = CreateSound(game.GetWorld(), "sound/weapons/arc_vm_medshot/lobotomy-sound-effect.wav")
 -- local aacs_fah_sound = CreateSound(game.GetWorld(), "sound/weapons/arc_vm_medshot/fah.wav")
 
@@ -440,9 +507,20 @@ end
 ArcticMedShots_IDToShortName = {}
 
 -- index arcticmedshots table to short name converter
-for i, k in pairs(ArcticMedShots) do
-    ArcticMedShots[i].ID = #ArcticMedShots_IDToShortName + 1
-    ArcticMedShots_IDToShortName[#ArcticMedShots_IDToShortName + 1] = i
+-- for i, k in pairs(ArcticMedShots) do
+--     ArcticMedShots[i].ID = #ArcticMedShots_IDToShortName + 1
+--     ArcticMedShots_IDToShortName[#ArcticMedShots_IDToShortName + 1] = i
+--     if CLIENT then
+--         if k.EntityMaterial then
+--             k.Material = Material("entities/" .. tostring(k.EntityMaterial) .. ".png", "mips")
+--         else
+--             k.Material = Material("entities/arc_medshot_" .. tostring(k.Skin) .. ".png", "mips")
+--         end
+--     end
+-- end
+
+for i,k in pairs(ArcticMedShots) do
+    ArcticMedShots_IDToShortName[k.ID] = i
     if CLIENT then
         if k.EntityMaterial then
             k.Material = Material("entities/" .. tostring(k.EntityMaterial) .. ".png", "mips")

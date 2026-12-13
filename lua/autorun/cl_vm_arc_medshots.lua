@@ -35,6 +35,7 @@ net.Receive("vm_arc_medshot_sync", function(len, ply)
             table.insert(ArcticMedShots_Owned, id)
         end
     end
+    table.sort(ArcticMedShots_Owned)
 end)
 
 -- reset effects
