@@ -1,15 +1,5 @@
-"VertexLitGeneric"
+"UnlitGeneric"
 {
 	"$basetexture" "arc_vm_medshots/jumpscare/boykisser"
 	"$alphatest" 1
-	"$decal" 1
-	"Proxies"
-	{
-		"AnimatedTexture"
-			{
-			"animatedTextureVar" "$basetexture"
-		    "animatedTextureFrameNumVar" "$frame"
-		    "animatedTextureFrameRate" "15"
-			}
-	}
 }

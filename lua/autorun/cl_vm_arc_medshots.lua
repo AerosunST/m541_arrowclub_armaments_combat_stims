@@ -123,32 +123,39 @@ end
 function wmv(ply, shot)
     if SERVER then return end
     local function jumpscare()
-        local whatWeRolled = 1 --math.random(1,5)
-   
+        local whatWeRolled = math.random(1,5)
+        local jumpscareTable = {"boykisser", "boykisser", "boykisser", "boykisser", "boykisser"}
+        
         local wmvGui = vgui.Create( "DImage")
         surface.PlaySound("weapons/arc_vm_medshot/aacs_wmv_".. whatWeRolled ..".wav")
-        timer.Simple(1, function() end)
         wmvGui:SetPos(0, 0)
         wmvGui:SetSize( ScrW(), ScrH());
-        wmvGui:SetMaterial( "arc_vm_medshots/jumpscare/boykisser" );
-
+        wmvGui:SetMaterial( "arc_vm_medshots/jumpscare/" .. jumpscareTable[whatWeRolled] );
+        
+        local startTime = RealTime()
+        local frameCount = wmvGui:GetMaterial():GetTexture("$basetexture"):GetNumAnimationFrames()
+        function wmvGui:Think()
+            local frame = math.floor((RealTime() - startTime) / 10 * frameCount)
+            self:GetMaterial():SetInt("$frame", math.min(frame,120))
+        end
+        
         timer.Simple( 10, function() wmvGui:Remove() end )
     end
-    if not ply.AACS_VMWFirstUse or player.AACS_VMWFirstUse == 0 then
+    if not ply.AACS_VMWFirstUse or ply.AACS_VMWFirstUse == 0 then
         print(ply)
         print(ply.AACS_VMWFirstUse, "[AACS] hi")
         ply.AACS_VMWFirstUse = 1
         jumpscare()
     elseif ply.AACS_VMWFirstUse == 1 then
-        if shot == "placeholdering estrogen" then
-            if math.random(1, 1000) == 1 then -- M541 change the "1000" chance to what the chance should be for estrogen
-                jumpscare()
-            end
-        else
-            if math.random(1, 100000) == 1 then 
-                jumpscare()
-            end
-        end
+        -- if shot == "placeholdering estrogen" then
+        --     if math.random(1, 1000) == 1 then -- M541 change the "1000" chance to what the chance should be for estrogen
+        --         jumpscare()
+        --     end
+        -- else
+        --     if math.random(1, 100000) == 1 then 
+        --         jumpscare()
+        --     end
+        -- end
         jumpscare()
         print("[AACS] SHOT ID: " .. shot)
     else
