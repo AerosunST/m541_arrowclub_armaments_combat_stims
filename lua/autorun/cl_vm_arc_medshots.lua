@@ -135,8 +135,8 @@ function wmv(ply, shot)
         local startTime = RealTime()
         local frameCount = wmvGui:GetMaterial():GetTexture("$basetexture"):GetNumAnimationFrames()
         function wmvGui:Think()
-            local frame = math.floor((RealTime() - startTime) / 10 * frameCount)
-            self:GetMaterial():SetInt("$frame", math.min(frame,120))
+            local frame = math.floor((RealTime() - startTime) / 10 * frameCount ) 
+            self:GetMaterial():SetInt("$frame", math.min(frame,frameCount))
         end
         
         timer.Simple( 10, function() wmvGui:Remove() end )
