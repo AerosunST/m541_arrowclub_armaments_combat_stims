@@ -9,7 +9,7 @@ for i,k in pairs(ArcticMedShots) do
         AACS.Type = "anim"
         AACS.Base = "arc_medshot_base"
         AACS.Shots = { [i] = 1 }
-        AACS.Skin = 0
+        AACS.Skin = k.Skin
         AACS.ShotMaterial = k.ShotMaterial
         scripted_ents.Register(AACS, "arc_medshot_" .. k.Skin)
 end
