@@ -124,7 +124,7 @@ function wmv(ply, shot)
     if SERVER then return end
     local function jumpscare()
         local whatWeRolled = math.random(1,5)
-        local jumpscareTable = {"boykisser", "boykisser", "boykisser", "boykisser", "boykisser"}
+        local jumpscareTable = {"newboykisser", "newboykisser", "newboykisser", "newboykisser", "newboykisser"}
         
         local wmvGui = vgui.Create( "DImage")
         surface.PlaySound("weapons/arc_vm_medshot/aacs_wmv_".. whatWeRolled ..".wav")
@@ -135,8 +135,9 @@ function wmv(ply, shot)
         local startTime = RealTime()
         local frameCount = wmvGui:GetMaterial():GetTexture("$basetexture"):GetNumAnimationFrames()
         function wmvGui:Think()
-            local frame = math.floor((RealTime() - startTime) / 10 * frameCount)
-            self:GetMaterial():SetInt("$frame", math.min(frame,120))
+            local frame = math.floor((RealTime() - startTime) / 10 * frameCount ) 
+            self:GetMaterial():SetInt("$frame", math.min(frame,frameCount))
+            print(frame)
         end
         
         timer.Simple( 10, function() wmvGui:Remove() end )
